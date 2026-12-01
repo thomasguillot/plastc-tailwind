@@ -12,8 +12,8 @@ const indent = ['', 'ml-[calc(var(--tw)*.45)]', 'ml-[calc(var(--tw)*.15)]', 'ml-
 </div>
 
 <style is:global>
-  .stage{position:relative;overflow:hidden;height:clamp(520px,78vw,1040px);perspective:2600px;perspective-origin:50% 30%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 88%,transparent 100%)}
-  .wall{--tw:clamp(280px,34vw,540px);position:absolute;left:50%;top:-30%;display:flex;flex-direction:column;gap:clamp(20px,2.8vw,40px);width:max-content;transform:translateX(-50%) rotateX(42deg) rotateZ(-16deg) scale(1.05);transform-style:preserve-3d}
+  .stage{position:relative;overflow:hidden;height:clamp(520px,60vw,860px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 88%,transparent 100%)}
+  .wall{--tw:clamp(280px,34vw,540px);position:absolute;left:50%;top:-6%;display:flex;flex-direction:column;gap:clamp(20px,2.8vw,40px);width:max-content;transform:translateX(-50%)}
   .tile-view{display:block;position:relative;overflow:hidden;border-radius:12px;aspect-ratio:16/10;background:var(--k-housing)}
   .tile-view iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--s,.33));pointer-events:none;opacity:0;transition:opacity 200ms var(--ease-out)}
   .tile-view iframe[data-loaded]{opacity:1}
@@ -24,7 +24,7 @@ const indent = ['', 'ml-[calc(var(--tw)*.45)]', 'ml-[calc(var(--tw)*.15)]', 'ml-
   .tile-view:has(iframe[data-loaded])::before,.tile-view:has(iframe[data-loaded])::after{opacity:0;animation-play-state:paused}
   @media (prefers-reduced-motion:reduce){.tile-view::after{animation:none;background-image:none}.tile-view::before{animation:plastc-breathe 1.6s ease-in-out infinite}}
   @keyframes tile-sweep{from{translate:-75% 0}to{translate:25% 0}}
-  @media (max-width:767.98px){.stage{height:440px}.wall{top:-12%}}
+  @media (max-width:767.98px){.stage{height:440px}.wall{top:-4%}}
   @keyframes drift{to{translate:var(--dx) var(--dy)}}
   @supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){.row{will-change:translate;animation:drift linear both;animation-timeline:scroll(root block);animation-range:0 100vh}}}
 </style>
