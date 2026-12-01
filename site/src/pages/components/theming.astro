@@ -1,0 +1,97 @@
+---
+import Components from '../../layouts/Components.astro';
+import Icon from '../../components/Icon.astro';
+import { COLOR_TOKENS, DEPTH_HTML, LCD_TINTS, SIGNAL_CSS, THEME_HTML } from '../../data/theming';
+import { DEPTHS } from '../../data/home';
+
+const DESCRIPTION = 'Switch Plastc between light and dark, scale its shadows, retint the LCD and override its color tokens.';
+const depthClass: Record<string, string> = { '0.5': 'depth-soft', '1': '', '1.7': 'depth-deep' };
+const tintCss = LCD_TINTS.map(({ name, style }) => `.tint-demo[data-tint="${name}"]{${style.light}}[data-theme="dark"] .tint-demo[data-tint="${name}"]{${style.dark}}`).join('');
+---
+<Components title="Theming · Components · Plastc" description={DESCRIPTION} current="theming">
+  <p class="engraved"><a class="no-underline" href="/components/">Components</a></p>
+  <h1 class="display text-[44px] sm:text-[56px] md:text-[64px] mt-3">Theming</h1>
+  <p class="text-lg text-ink-2 max-w-[56ch] mt-5 leading-relaxed">Every color and shadow in Plastc comes from a CSS custom property. Set an attribute or a class to change them for a region, or override the tokens after the import.</p>
+
+  <section aria-labelledby="light-dark" class="mt-12">
+    <h2 id="light-dark" class="text-[28px] font-bold tracking-[-0.015em]">Light and dark</h2>
+    <p class="text-ink-2 max-w-[60ch] mt-2">Light is the default. Put <code class="font-mono">data-theme="dark"</code> on <code class="font-mono">&lt;html&gt;</code> for a dark page, or on any element for a dark region. <code class="font-mono">data-theme="light"</code> switches a region back. Give a region <code class="font-mono">bg-housing text-ink</code> so its surface and text change with it.</p>
+    <div class="grid gap-4 sm:grid-cols-2 mt-6">{(['light', 'dark'] as const).map((theme) => (
+      <div data-theme={theme} class="panel bg-housing text-ink p-5 grid gap-4 content-start">
+        <p class="engraved">data-theme="{theme}"</p>
+        <div class="flex items-center justify-between gap-3 text-[13px]"><span class="font-bold">INV-0193</span><span class="badge lamp-ok">Paid</span></div>
+        <input class="field" placeholder="Search invoices" aria-label={`Search invoices, ${theme} example`}>
+        <div class="flex flex-wrap gap-3"><button type="button" class="btn btn-signal">Send invoice</button><button type="button" class="btn">Preview</button></div>
+      </div>
+    ))}</div>
+    <div class="flex items-center justify-between gap-3 mt-6 mb-2"><p class="engraved">HTML</p><button type="button" class="btn btn-quiet btn-sm -mr-3.5" data-copy-from="theme-html"><Icon name="copy" />Copy</button></div>
+    <pre class="code min-w-0" id="theme-html" tabindex="0" aria-label="HTML for a dark page with a light region">{THEME_HTML}</pre>
+  </section>
+
+  <section aria-labelledby="depth" class="mt-14">
+    <h2 id="depth" class="text-[28px] font-bold tracking-[-0.015em]">Depth</h2>
+    <p class="text-ink-2 max-w-[60ch] mt-2"><code class="font-mono">--k-depth</code> scales the offset and blur of every shadow. <code class="font-mono">.depth-soft</code> sets it to 0.5 and <code class="font-mono">.depth-deep</code> to 1.7. For any other value, set the property yourself. The four depth levels are on <a class="text-ink underline" href="/components/surfaces/">Surfaces</a>.</p>
+    <div class="grid gap-4 sm:grid-cols-3 mt-6">{DEPTHS.map(({ value, label }) => (
+      <div class:list={['panel p-5 grid gap-4 content-start', depthClass[value]]}>
+        <p class="engraved">{label} · {value}</p>
+        <input class="field" placeholder="Amount" aria-label={`Amount, ${label.toLowerCase()} depth example`}>
+        <div><button type="button" class="btn">Save draft</button></div>
+      </div>
+    ))}</div>
+    <div class="flex items-center justify-between gap-3 mt-6 mb-2"><p class="engraved">HTML</p><button type="button" class="btn btn-quiet btn-sm -mr-3.5" data-copy-from="depth-html"><Icon name="copy" />Copy</button></div>
+    <pre class="code min-w-0" id="depth-html" tabindex="0" aria-label="HTML for the depth classes">{DEPTH_HTML}</pre>
+  </section>
+
+  <section aria-labelledby="lcd-tint" class="mt-14">
+    <h2 id="lcd-tint" class="text-[28px] font-bold tracking-[-0.015em]">LCD tint</h2>
+    <p class="text-ink-2 max-w-[60ch] mt-2">The LCD uses three tokens: the glass, the figures and the dim labels. Plastc ships green. Paste one of these after the import to change every LCD, in both themes.</p>
+    <div class="grid gap-x-4 gap-y-8 sm:grid-cols-3 mt-6">{LCD_TINTS.map(({ name, label, css }) => (
+      <div class="min-w-0">
+        <div class="rounded-[20px] seam h-36 grid place-items-center"><div class="tint-demo lcd readout" data-tint={name}><span class="readout-value tabular-nums">$15,447</span><span class="readout-unit">Outstanding</span></div></div>
+        <div class="flex items-center justify-between gap-3 mt-3"><p class="font-bold">{label}</p><button type="button" class="btn btn-quiet btn-sm -mr-3.5" data-copy={css} aria-label={`Copy the CSS for the ${label.toLowerCase()} LCD`}><Icon name="copy" />Copy CSS</button></div>
+      </div>
+    ))}</div>
+  </section>
+
+  <section aria-labelledby="colors" class="mt-14">
+    <h2 id="colors" class="text-[28px] font-bold tracking-[-0.015em]">Color tokens</h2>
+    <p class="text-ink-2 max-w-[60ch] mt-2">Each token has a light and a dark value, and a Tailwind color of the same name, so <code class="font-mono">text-ink-2</code> and <code class="font-mono">bg-lcd</code> follow the theme.</p>
+    <div class="table-scroll tok-scroll mt-5">
+      <table class="ktable tok-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Token</th><th scope="col" role="columnheader">Tailwind</th><th scope="col" role="columnheader">Light</th><th scope="col" role="columnheader">Dark</th><th scope="col" role="columnheader">Use it for</th></tr></thead>
+        <tbody role="rowgroup">{COLOR_TOKENS.map((t) => (
+          <tr role="row">
+            <th scope="row" role="rowheader" class="tok-name !normal-case !tracking-normal !text-[13px] !text-ink font-mono whitespace-nowrap border-b border-[color:var(--k-seam)]"><code>{t.token}</code></th>
+            <td role="cell" class="tok-util font-mono text-[13px] whitespace-nowrap">{t.utility}</td>
+            <td role="cell" class="tok-light whitespace-nowrap"><span class="inline-flex items-center gap-2 font-mono text-[13px]"><span class="size-5 rounded-md seam" style={`background:${t.light}`} aria-hidden="true"></span>{t.light}</span></td>
+            <td role="cell" class="tok-dark whitespace-nowrap"><span class="inline-flex items-center gap-2 font-mono text-[13px]"><span class="size-5 rounded-md seam" style={`background:${t.dark}`} aria-hidden="true"></span>{t.dark}</span></td>
+            <td role="cell" class="tok-use !whitespace-normal min-w-[200px] text-ink-2">{t.use}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="override" class="mt-14">
+    <h2 id="override" class="text-[28px] font-bold tracking-[-0.015em]">Change a color</h2>
+    <p class="text-ink-2 max-w-[60ch] mt-2">Override any token in your own stylesheet, after the import, for both themes. This swaps signal orange for blue. Check the contrast of your own values. Plastc's contrast checks cover its own colors only.</p>
+    <div class="flex items-center justify-between gap-3 mt-6 mb-2"><p class="engraved">CSS</p><button type="button" class="btn btn-quiet btn-sm -mr-3.5" data-copy-from="signal-css"><Icon name="copy" />Copy</button></div>
+    <pre class="code min-w-0" id="signal-css" tabindex="0" aria-label="CSS that changes the signal color">{SIGNAL_CSS}</pre>
+  </section>
+</Components>
+
+<style is:global set:html={tintCss}></style>
+
+<style>
+  @media (max-width: 639px) {
+    .tok-scroll { overflow: visible; mask-image: none; }
+    .tok-table, .tok-table tbody, .tok-table tr, .tok-table th, .tok-table td { display: block; }
+    .tok-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .tok-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 14px 0; border-bottom: 1px solid var(--k-seam); box-shadow: 0 1px 0 rgb(var(--k-hl) / calc(0.5 * var(--k-hl-a))); }
+    .tok-table tbody tr:last-child { border-bottom: 0; box-shadow: none; }
+    .tok-table th, .tok-table td { min-width: 0; padding: 0; border: 0; box-shadow: none; }
+    .tok-table .tok-name, .tok-table .tok-use { grid-column: 1 / -1; }
+    .tok-table .tok-util { display: none; }
+    .tok-table .tok-use { font-size: 14px; }
+  }
+</style>

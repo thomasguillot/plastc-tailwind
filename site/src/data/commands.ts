@@ -64,6 +64,7 @@ export function siteCommands(onThisPage: CommandItem[] = []): CommandGroup[] {
       label: 'Components',
       items: [
         { icon: 'grid', text: 'Browse all components', attrs: { href: '/components/' } },
+        { icon: 'grid', text: 'Theming', attrs: { href: '/components/theming/', 'data-keywords': 'theme dark light data-theme depth --k-depth depth-soft depth-deep lcd tint tokens colors signal override' } },
         ...PAGES.map((p) => ({ icon: 'grid' as const, text: p.title, attrs: { href: `/components/${p.slug}/`, 'data-keywords': keywords(p) } })),
       ],
     },

@@ -16,7 +16,7 @@ interface Props {
 }
 const { title, description, current = '' } = Astro.props;
 const path = current ? `/components/${current}/` : '/components/';
-const nav = [{ slug: '', title: 'Overview' }, ...PAGES];
+const nav = [{ slug: '', title: 'Overview' }, { slug: 'theming', title: 'Theming' }, ...PAGES];
 ---
 <Base title={title} description={description} root="/">
 <Fragment slot="head"><link rel="canonical" href={`${SITE}${path}`}>
